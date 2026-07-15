@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Page</title>
+    <style>
+        body {
+            background-color: #18181b;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #222;
+            gap: 1rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 5rem;
+        }
+
+        .nav-link {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .nav-link:hover {
+            color: #00ff40;
+        }
+
+        .btn-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            border: none;
+            background-color: transparent;
+            position: relative;
+        }
+
+        .btn-cart::after {
+            content: attr(data-quantity);
+            width: fit-content;
+            height: fit-content;
+            position: absolute;
+            font-size: 15px;
+            color: white;
+            font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+                "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s linear;
+            top: 115%;
+        }
+
+        .icon-cart {
+            width: 24.38px;
+            height: 30.52px;
+            transition: 0.2s linear;
+        }
+
+        .icon-cart path {
+            fill: rgb(240, 8, 8);
+            transition: 0.2s linear;
+        }
+
+        .btn-cart:hover>.icon-cart {
+            transform: scale(1.2);
+        }
+
+        .btn-cart:hover>.icon-cart path {
+            fill: rgb(186, 34, 233);
+        }
+
+        .btn-cart:hover::after {
+            visibility: visible;
+            opacity: 1;
+            top: 105%;
+        }
+
+        .quantity {
+            display: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: 20px auto;
+            background: #b9b7b7;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile h2, .profile p {
+            margin: 10px 0;
+        }
+        .section {
+            padding: 15px 0;
+            border-bottom: 1px solid #000000;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section a {
+            text-decoration: none;
+            color: #252525;
+            display: block;
+            font-size: 16px;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo" height="95px"></a>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="project.html" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="feedback.html" class="nav-link">Feedback</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+
+                <a href="cart.html" target="_blank">
+                    <button id="cartButton" data-quantity="0" class="btn-cart">
+                        <svg class="icon-cart" viewBox="0 0 24.38 30.52" height="30.52" width="24.38"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <title>icon-cart</title>
+                            <path transform="translate(-3.62 -0.85)"
+                                d="M28,27.3,26.24,7.51a.75.75,0,0,0-.76-.69h-3.7a6,6,0,0,0-12,0H6.13a.76.76,0,0,0-.76.69L3.62,27.3v.07a4.29,4.29,0,0,0,4.52,4H23.48a4.29,4.29,0,0,0,4.52-4ZM15.81,2.37a4.47,4.47,0,0,1,4.46,4.45H11.35a4.47,4.47,0,0,1,4.46-4.45Zm7.67,27.48H8.13a2.79,2.79,0,0,1-3-2.45L6.83,8.34h3V11a.76.76,0,0,0,1.52,0V8.34h8.92V11a.76.76,0,0,0,1.52,0V8.34h3L26.48,27.4a2.79,2.79,0,0,1-3,2.44Zm0,0">
+                            </path>
+                        </svg>
+                        <span class="quantity">0</span>
+                    </button>
+
+                </a>
+
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="profile">
+            <img src="./img/profile img.jpg" alt="Profile Image">
+            <h2>Random</h2>
+            <p>123 Street, Mumbai</p>
+            <p>+91 98765 43210</p>
+            <p>random@gmail.com</p>
+        </div>
+        <div class="section"><a href="#">Settings</a></div>
+        <div class="section"><a href="#">Appearance</a></div>
+        <div class="section"><a href="#">Customer Care</a></div>
+        <div class="section"><a href="#">Your Addresses</a></div>
+        <div class="section"><a href="#">Payment Options</a></div>
+        <div class="section"><a href="login-Signup.html" style="color: red;">Sign Out</a></div>
+    </div>
+</body>
+
+</html>

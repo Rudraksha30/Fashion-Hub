@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "name": "Men's Regular Fit Poly Popcorn Casual Shirt.",
+        "price": 499,
+        "image": "polypopcorn.png"
+    },
+    {
+        "id": 2,
+        "name": "Casual long sleeve Linen Textured Beach Summer Shirt.",
+        "price": 599,
+        "image": "bleachsummer.png"
+    },
+    {
+        "id": 3,
+        "name": "LEOTUDE Cottonblend Oversized T-shirt.",
+        "price": 399,
+        "image": "Cottonblend.png"
+    },
+    {
+        "id": 4,
+        "name": "BULLMER Front and Back Printed oversized T-shirt.",
+        "price": 299,
+        "image": "BULLMER.png"
+    },
+    {
+        "id": 5,
+        "name": "AFT Torpedo Men Baggy Denim Jeans.",
+        "price": 599,
+        "image": "AFT-Torpedo.png"
+    },
+    {
+        "id": 6,
+        "name": "Ben Martin Men's Cargo || Loose Pant for Men.",
+        "price": 799,
+        "image": "Ben-Martin-Men's-Cargo.png"
+    },
+    {
+        "id": 7,
+        "name": "ymio Men Cargo || Men Cargo Pants Cotton.",
+        "price": 699,
+        "image": "Lymio-Men-Cargo.png"
+    },
+    {
+        "id": 8,
+        "name": "TAGDO Men Flap Pocket Side Cargo Trouser.",
+        "price": 599,
+        "image": "TAGDO-Men.png"
+    },
+    {
+        "id": 9,
+        "name": "BRUTON Stylish Sneakers Casual Shoes White.",
+        "price": 499,
+        "image": "BRUTON.png"
+    },
+    {
+        "id": 10,
+        "name": "ASIAN DOMINATOR Running and Casual wear Shoes.",
+        "price": 699,
+        "image": "ASIAN.png"
+    },
+    {
+        "id": 11,
+        "name": "ASIAN Men's TARZAN-04 Casual Sneaker Shoes.",
+        "price": 799,
+        "image": "ASIAN-TARZAN.png"
+    },
+    {
+        "id": 12,
+        "name": "Zixer Mens Italian Sued Leather Sneakers Boots.",
+        "price": 899,
+        "image": "Zixer.png"
+    }
+]

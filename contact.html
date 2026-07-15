@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Rudraksha's Style Hub</title>
+    <style>
+        body {
+            background-color: #18181b;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #222;
+            gap: 1rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-item {
+            margin-left: 5rem;
+        }
+
+        .nav-link {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: #fff;
+        }
+
+        .nav-link:hover {
+            color: #00ff40;
+        }
+
+        .container {
+            display: flex;
+            margin: 15px auto;
+            background: #181717;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            align-self: center;
+            font-family: inherit;
+            gap: 8px;
+            padding-inline: 2.5em;
+            background-color: #0a192f;
+            border-radius: 20px;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin: 2em;
+            color: #64ffda;
+            font-size: 1.2em;
+            background-color: transparent;
+            align-self: center;
+        }
+
+        .form-field {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            border-radius: 10px;
+            padding: 0.6em;
+            border: none;
+            outline: none;
+            color: white;
+            background-color: #171717;
+            box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+        }
+
+        .input-field {
+            background: none;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: #ccd6f6;
+            padding-inline: 1em;
+        }
+
+        .sendMessage-btn {
+            cursor: pointer;
+            margin-bottom: 3em;
+            padding: 1em;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background-color: transparent;
+            color: #64ffda;
+            font-weight: bold;
+            outline: 1px solid #64ffda;
+            transition: all ease-in-out 0.3s;
+        }
+
+        .sendMessage-btn:hover {
+            transition: all ease-in-out 0.3s;
+            background-color: #64ffda;
+            color: #000;
+            cursor: pointer;
+            box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+        }
+
+        .form-card1 {
+            background-image: linear-gradient(163deg, #64ffda 0%, #64ffda 100%);
+            border-radius: 22px;
+            transition: all 0.3s;
+        }
+
+        .form-card1:hover {
+            box-shadow: 0px 0px 30px 1px rgba(100, 255, 218, 0.3);
+        }
+
+        .form-card2 {
+            border-radius: 0;
+            transition: all 0.2s;
+        }
+
+        .form-card2:hover {
+            transform: scale(0.98);
+            border-radius: 20px;
+        }
+
+        .side {
+            padding: 150px;
+        }
+
+        .card svg {
+            height: 25px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #202020;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+            height: 60px;
+            width: 200px;
+        }
+
+        .card::before,
+        .card::after {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            width: 50%;
+            height: 100%;
+            transition: 0.25s linear;
+            z-index: 1;
+        }
+
+        .card::before {
+            content: "";
+            left: 0;
+            justify-content: flex-end;
+            background-color: #4d60b6;
+        }
+
+        .card::after {
+            content: "";
+            right: 0;
+            justify-content: flex-start;
+            background-color: #4453a6;
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .card:hover span {
+            opacity: 0;
+            z-index: -3;
+        }
+
+        .card:hover::before {
+            opacity: 0.5;
+            transform: translateY(-100%);
+        }
+
+        .card:hover::after {
+            opacity: 0.5;
+            transform: translateY(100%);
+        }
+
+        .card span {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            color: whitesmoke;
+            font-family: 'Fira Mono', monospace;
+            font-size: 24px;
+            font-weight: 700;
+            opacity: 1;
+            transition: opacity 0.25s;
+            z-index: 2;
+        }
+
+        .card .social-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25%;
+            height: 100%;
+            color: rgb(46, 44, 44);
+            font-size: 24px;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .card .social-link svg {
+            text-shadow: 1px 1px rgba(31, 74, 121, 0.7);
+            transform: scale(1);
+        }
+
+        .card .social-link:hover {
+            background-color: rgba(249, 244, 255, 0.774);
+            animation: bounce_613 0.4s linear;
+        }
+
+        @keyframes bounce_613 {
+            40% {
+                transform: scale(1.4);
+            }
+
+            60% {
+                transform: scale(0.8);
+            }
+
+            80% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .btn-cart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            border: none;
+            background-color: transparent;
+            position: relative;
+        }
+
+        .btn-cart::after {
+            content: attr(data-quantity);
+            width: fit-content;
+            height: fit-content;
+            position: absolute;
+            font-size: 15px;
+            color: white;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            opacity: 0;
+            visibility: hidden;
+            transition: .2s linear;
+            top: 115%;
+        }
+
+        .icon-cart {
+            width: 24.38px;
+            height: 30.52px;
+            transition: .2s linear;
+        }
+
+        .icon-cart path {
+            fill: rgb(240, 8, 8);
+            transition: .2s linear;
+        }
+
+        .btn-cart:hover>.icon-cart {
+            transform: scale(1.2);
+        }
+
+        .btn-cart:hover>.icon-cart path {
+            fill: rgb(186, 34, 233);
+        }
+
+        .btn-cart:hover::after {
+            visibility: visible;
+            opacity: 1;
+            top: 105%;
+        }
+
+        .quantity {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo" height="95px"></a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="project.html" class="nav-link">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a href="feedback.html" class="nav-link">Feedback</a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">Profile</a>
+                </li>
+            </ul>
+
+            <a href="#">
+                <button data-quantity="0" class="btn-cart">
+                    <svg class="icon-cart" viewBox="0 0 24.38 30.52" height="30.52" width="24.38"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <title>icon-cart</title>
+                        <path transform="translate(-3.62 -0.85)"
+                            d="M28,27.3,26.24,7.51a.75.75,0,0,0-.76-.69h-3.7a6,6,0,0,0-12,0H6.13a.76.76,0,0,0-.76.69L3.62,27.3v.07a4.29,4.29,0,0,0,4.52,4H23.48a4.29,4.29,0,0,0,4.52-4ZM15.81,2.37a4.47,4.47,0,0,1,4.46,4.45H11.35a4.47,4.47,0,0,1,4.46-4.45Zm7.67,27.48H8.13a2.79,2.79,0,0,1-3-2.45L6.83,8.34h3V11a.76.76,0,0,0,1.52,0V8.34h8.92V11a.76.76,0,0,0,1.52,0V8.34h3L26.48,27.4a2.79,2.79,0,0,1-3,2.44Zm0,0">
+                        </path>
+                    </svg>
+                    <span class="quantity"></span>
+                </button>
+            </a>
+
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-card1">
+            <div class="form-card2">
+                <form class="form">
+                    <p class="form-heading">Get In Touch <br>
+                        with Rudraksha's Style Hub.
+                    </p>
+
+                    <div class="form-field">
+                        <input required="" placeholder="Name" class="input-field" type="text" />
+                    </div>
+
+                    <div class="form-field">
+                        <input required="" placeholder="Email" class="input-field" type="email" />
+                    </div>
+
+                    <div class="form-field">
+                        <input required="" placeholder="Subject" class="input-field" type="text" />
+                    </div>
+
+                    <div class="form-field">
+                        <textarea required="" placeholder="Message" cols="30" rows="3" class="input-field"></textarea>
+                    </div>
+
+                    <a href="#"><button class="sendMessage-btn">Send Message</button></a>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="side">
+            <div class="card">
+                <span>Social</span>
+                <a class="social-link" href="mailto:rudrakshadnakti@gmail.com?subject=Hello&body=This is a test email."
+                    target="_blank">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#D44638">
+                        <path
+                            d="M12 12.713l-11.999-7.713v15.999h24v-15.999l-12.001 7.713zm-10-10.713h20v2l-10 6.5-10-6.5v-2z" />
+                    </svg>
+                </a>
+
+                <a class="social-link" href="https://www.instagram.com/rudrakshx___/?next=%2F" target="_blank">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <linearGradient id="instaGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#f09433" />
+                            <stop offset="25%" stop-color="#e6683c" />
+                            <stop offset="50%" stop-color="#dc2743" />
+                            <stop offset="75%" stop-color="#cc2366" />
+                            <stop offset="100%" stop-color="#bc1888" />
+                        </linearGradient>
+                        <path fill="url(#instaGradient)"
+                            d="M16 2H8C4.69 2 2 4.69 2 8V16C2 19.31 4.69 22 8 22H16C19.31 22 22 19.31 22 16V8C22 4.69 19.31 2 16 2ZM20 16C20 18.21 18.21 20 16 20H8C5.79 20 4 18.21 4 16V8C4 5.79 5.79 4 8 4H16C18.21 4 20 5.79 20 8V16ZM12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.35 15 9 13.65 9 12C9 10.35 10.35 9 12 9C13.65 9 15 10.35 15 12C15 13.65 13.65 15 12 15ZM17.5 6.5C16.67 6.5 16 7.17 16 8C16 8.83 16.67 9.5 17.5 9.5C18.33 9.5 19 8.83 19 8C19 7.17 18.33 6.5 17.5 6.5Z" />
+                    </svg>
+                </a>
+
+                <a class="social-link" href="https://www.facebook.com/profile.php?id=100075682933834" target="_blank">
+                    <svg viewBox="0 0 320 512" height="1.2em" fill="#1877F2" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z">
+                        </path>
+                    </svg>
+                </a>
+
+                <a class="social-link" href="https://www.linkedin.com/in/rudraksha-d-nakti-94089b27a/" target="_blank">
+                    <svg class="socialSvg linkdinSvg" height="1.2rem" fill="#0077B5" viewBox="0 0 448 512">
+                        <path
+                            d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudraksha Style Hub - Thank You</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #18181b;
+      color: #ffffff;
+      margin: 0;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: #4CAF50;
+    }
+
+    a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    .txt {
+      color: #eee9e9;
+      font-size: 1.2em;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .txt1 {
+      color: #ffffff;
+      font-size: 1.4em;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .txt2 {
+      color: #ffffff;
+      font-size: 1.4em;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .card {
+      width: fit-content;
+      height: fit-content;
+      background-color: rgb(22, 22, 26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 25px;
+      gap: 20px;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.055);
+    }
+
+    .socialContainer {
+      width: 40px;
+      height: 50px;
+      background-color: rgb(44, 44, 44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition-duration: 1.2s;
+      border-radius: 15px 0 15px 0px;
+    }
+
+    /* instagram*/
+    .containerOne:hover {
+      background-color: #d62976;
+      transition-duration: 0.5s;
+    }
+
+    /* twitter*/
+    .containerTwo:hover {
+      background-color: #00acee;
+      transition-duration: 0.5s;
+    }
+
+    /* linkdin*/
+    .containerThree:hover {
+      background-color: #0072b1;
+      transition-duration: 0.5s;
+    }
+    /* facebook */
+    .containerFour:hover {
+      background-color: #3b5998;
+      transition-duration: 0.5s;
+    }
+
+    .socialContainer:active {
+      transform: scale(0.9);
+      transition-duration: 0.5s;
+    }
+
+    .socialSvg {
+      width: 17px;
+    }
+
+    .socialSvg path {
+      fill: rgb(255, 255, 255);
+    }
+
+    .socialContainer:hover .socialSvg {
+      animation: slide-in-top 0.5s both;
+    }
+
+    @keyframes slide-in-top {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+
+    .btn {
+      align-items: center;
+      background-color: transparent;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      font-family: ui-sans-serif, system-ui, -apple-system, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-decoration: none;
+      text-transform: uppercase;
+      outline: 0;
+      border: 1;
+      padding: 1rem;
+    }
+
+    .btn:before {
+      background-color: #fff;
+      content: "";
+      display: inline-block;
+      height: 1px;
+      margin-right: 10px;
+      transition: all .42s cubic-bezier(.25, .8, .25, 1);
+      width: 0;
+    }
+
+    .btn:hover:before {
+      background-color: #fff;
+      width: 3rem;
+    }
+
+    .contactButton {
+      background: #7079f0;
+      color: white;
+      font-family: inherit;
+      padding: 0.45em;
+      padding-left: 1em;
+      font-size: 17px;
+      font-weight: 500;
+      border-radius: 0.9em;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      box-shadow: inset 0 0 1.6em -0.6em #714da6;
+      overflow: hidden;
+      position: relative;
+      height: 2.8em;
+      padding-right: 3em;
+    }
+
+    .iconButton {
+      margin-left: 1em;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 2.2em;
+      width: 2.2em;
+      border-radius: 0.7em;
+      box-shadow: 0.1em 0.1em 0.6em 0.2em #7a8cf3;
+      right: 0.3em;
+      transition: all 0.3s;
+    }
+
+    .contactButton:hover {
+      transform: translate(-0.05em, -0.05em);
+      box-shadow: 0.15em 0.15em #5566c2;
+    }
+
+    .contactButton:active {
+      transform: translate(0.05em, 0.05em);
+      box-shadow: 0.05em 0.05em #5566c2;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    footer a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      h1 {
+        font-size: 1.5em;
+      }
+
+      p {
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🎉 Thank you for your purchase!</h1>
+  <a href="index.html">
+    <button class="btn">
+      Back to Shopping.
+    </button></a>
+
+  <p class="txt">Your order has been successfully placed. We appreciate your business!</p>
+
+  <p class="txt1">If you have any questions, feel free to </p><a href="contact.html">
+    <button class="contactButton">
+      Contact
+      <div class="iconButton">
+        <svg height="24" width="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+            fill="currentColor"></path>
+        </svg>
+      </div>
+    </button>
+  </a></p>
+
+  <p class="txt2">Follow us on our social media channels for updates:</p>
+  <div class="card">
+    <a class="socialContainer containerOne" href="https://www.instagram.com/rudrakshx___/?next=%2F" target="_blank">
+      <svg viewBox="0 0 16 16" class="socialSvg instagramSvg">
+        <path
+          d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z">
+        </path>
+      </svg>
+    </a>
+
+    <a class="socialContainer containerTwo" href="https://x.com/Rudraksha_Nakti" target="_blank">
+      <svg viewBox="0 0 16 16" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg"
+        class="socialSvg twitterSvg">
+        <path
+          d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z">
+        </path>
+      </svg>
+    </a>
+
+    <a class="socialContainer containerThree" href="https://www.linkedin.com/in/rudraksha-d-nakti-94089b27a/" target="_blank">
+      <svg viewBox="0 0 448 512" class="socialSvg linkdinSvg">
+        <path
+          d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z">
+        </path>
+      </svg>
+    </a>
+
+    <a class="socialContainer containerFour" href="https://www.facebook.com/profile.php?id=100075682933834" target="_blank">
+        <svg class="socialSvg facebookSvg" viewBox="0 0 448 512" class="socialSvg facebookSvg"> 
+            <path
+                d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z">
+            </path>
+        </svg>
+    </a>
+    </a>
+  </div>
+
+
+  <p>Thank you for choosing Rudraksha Style Hub!</p>
+
+
+
+
+
+  <footer>
+    <p>&copy; 2023 Rudraksha Style Hub. All rights reserved.</p>
+</body>
+
+</html>
