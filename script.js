@@ -1,3 +1,7 @@
+if (localStorage.getItem("isLoggedIn") !== "true") {
+  window.location.href = "login-Signup.html";
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   const cartButton = document.getElementById("cartButton");
   const addToCartBtns = document.querySelectorAll(".add-to-cart");
@@ -11,6 +15,7 @@ document.addEventListener("DOMContentLoaded", function () {
     button.addEventListener("click", function () {
       const itemName = button.getAttribute("data-name");
       const itemPrice = parseInt(button.getAttribute("data-price"));
+      const itemImage = button.getAttribute("data-image");
 
       const existingItem = cart.find((item) => item.name === itemName);
       if (existingItem) {
@@ -18,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         cart.push({
           name: itemName,
+          image: itemImage,
           price: itemPrice,
           quantity: 1,
         });
@@ -48,3 +54,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 2000);
   }
 });
+
+const hamburger = document.getElementById("hamburger");
+const navMenu = document.getElementById("navMenu");
+
+if (hamburger) {
+  hamburger.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    hamburger.classList.toggle("active");
+  });
+}

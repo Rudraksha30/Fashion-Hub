@@ -52,6 +52,10 @@
             color: #00ff40;
         }
 
+        .active {
+            color: green;
+        }
+
         .btn-cart {
             display: flex;
             align-items: center;
@@ -117,27 +121,34 @@
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
+
         .profile {
             text-align: center;
             padding-bottom: 20px;
             border-bottom: 1px solid #ddd;
         }
+
         .profile img {
             width: 100px;
             height: 100px;
             border-radius: 50%;
             object-fit: cover;
         }
-        .profile h2, .profile p {
+
+        .profile h2,
+        .profile p {
             margin: 10px 0;
         }
+
         .section {
             padding: 15px 0;
             border-bottom: 1px solid #000000;
         }
+
         .section:last-child {
             border-bottom: none;
         }
+
         .section a {
             text-decoration: none;
             color: #252525;
@@ -151,7 +162,8 @@
 <body>
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo" height="95px"></a>
+            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo"
+                    height="95px"></a>
 
             <ul class="nav-menu">
                 <li class="nav-item">
@@ -170,7 +182,7 @@
                     <a href="feedback.html" class="nav-link">Feedback</a>
                 </li>
                 <li class="nav-item">
-                    <a href="profile.html" class="nav-link">Profile</a>
+                    <a href="profile.html" class="nav-link active">Profile</a>
                 </li>
 
                 <a href="cart.html" target="_blank">
@@ -205,6 +217,17 @@
         <div class="section"><a href="#">Payment Options</a></div>
         <div class="section"><a href="login-Signup.html" style="color: red;">Sign Out</a></div>
     </div>
+
+    <script>
+        function logout() {
+
+            localStorage.removeItem("isLoggedIn");
+            localStorage.removeItem("username");
+
+            window.location.href = "login-Signup.html";
+
+        }
+    </script>
 </body>
 
 </html>

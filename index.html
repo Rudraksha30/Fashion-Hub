@@ -11,40 +11,58 @@
 <body>
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo" height="95px"></a>
-            <ul class="nav-menu">
+
+            <a href="index.html" class="nav-logo">
+                <img src="./img/Rudraksha Logo croped.png" alt="Logo">
+            </a>
+
+            <ul class="nav-menu" id="navMenu">
                 <li class="nav-item">
-                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html" class="nav-link active">Home</a>
                 </li>
+
                 <li class="nav-item">
                     <a href="about.html" class="nav-link">About</a>
                 </li>
+
                 <li class="nav-item">
                     <a href="project.html" class="nav-link">Projects</a>
                 </li>
+
                 <li class="nav-item">
                     <a href="contact.html" class="nav-link">Contact</a>
                 </li>
+
                 <li class="nav-item">
                     <a href="feedback.html" class="nav-link">Feedback</a>
                 </li>
+
                 <li class="nav-item">
                     <a href="profile.html" class="nav-link">Profile</a>
                 </li>
 
-                <a href="cart.html" target="">
-                    <button id="cartButton" data-quantity="0" class="btn-cart">
-                        <svg class="icon-cart" viewBox="0 0 24.38 30.52" height="30.52" width="24.38"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <title>icon-cart</title>
-                            <path transform="translate(-3.62 -0.85)"
-                                d="M28,27.3,26.24,7.51a.75.75,0,0,0-.76-.69h-3.7a6,6,0,0,0-12,0H6.13a.76.76,0,0,0-.76.69L3.62,27.3v.07a4.29,4.29,0,0,0,4.52,4H23.48a4.29,4.29,0,0,0,4.52-4ZM15.81,2.37a4.47,4.47,0,0,1,4.46,4.45H11.35a4.47,4.47,0,0,1,4.46-4.45Zm7.67,27.48H8.13a2.79,2.79,0,0,1-3-2.45L6.83,8.34h3V11a.76.76,0,0,0,1.52,0V8.34h8.92V11a.76.76,0,0,0,1.52,0V8.34h3L26.48,27.4a2.79,2.79,0,0,1-3,2.44Zm0,0">
-                            </path>
-                        </svg>
-                        <span class="quantity">0</span>
-                    </button>
+                <li class="nav-item">
+                    <a href="cart.html" id="cartButton" class="btn-cart" data-quantity="0">
 
-                </a>
+                        <svg class="icon-cart" viewBox="0 0 24.38 30.52" height="30.52" width="24.38"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <title>icon-cart</title>
+                        <path transform="translate(-3.62 -0.85)"
+                            d="M28,27.3,26.24,7.51a.75.75,0,0,0-.76-.69h-3.7a6,6,0,0,0-12,0H6.13a.76.76,0,0,0-.76.69L3.62,27.3v.07a4.29,4.29,0,0,0,4.52,4H23.48a4.29,4.29,0,0,0,4.52-4ZM15.81,2.37a4.47,4.47,0,0,1,4.46,4.45H11.35a4.47,4.47,0,0,1,4.46-4.45Zm7.67,27.48H8.13a2.79,2.79,0,0,1-3-2.45L6.83,8.34h3V11a.76.76,0,0,0,1.52,0V8.34h8.92V11a.76.76,0,0,0,1.52,0V8.34h3L26.48,27.4a2.79,2.79,0,0,1-3,2.44Zm0,0">
+                        </path>
+                    </svg>
+                        <span class="quantity">0</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
 
         </nav>
     </header>
@@ -74,7 +92,7 @@
                     <span><span>&#8377;</span>499</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="Men's Regular Fit Poly Popcorn Casual Shirt"
-                    data-price="499">
+                    data-price="499" data-image="polypopcorn.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -111,7 +129,7 @@
                     <span><span>&#8377;</span>599</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="Casual long Sleeve Linen Textured Beach Summer Shirt."
-                    data-price="599">
+                    data-price="599" data-image="bleachsummer.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -120,7 +138,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -147,7 +165,7 @@
                 <div class="price">
                     <span><span>&#8377;</span>399</span>
                 </div>
-                <button class="CartBtn add-to-cart" data-name="LEOTUDE Cottonblend Oversized T-shirt" data-price="399">
+                <button class="CartBtn add-to-cart" data-name="LEOTUDE Cottonblend Oversized T-shirt" data-price="399" data-image="Cottonblend.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -156,7 +174,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -184,7 +202,7 @@
                     <span><span>&#8377;</span>299</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="BULLMER Front and Back Printed oversized T-shirt."
-                    data-price="299">
+                    data-price="299" data-image="BULLMER.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -193,7 +211,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -220,7 +238,7 @@
                 <div class="price">
                     <span><span>&#8377;</span>599</span>
                 </div>
-                <button class="CartBtn add-to-cart" data-name="AFT Torpedo Men Baggy Denim Jeans." data-price="599">
+                <button class="CartBtn add-to-cart" data-name="AFT Torpedo Men Baggy Denim Jeans." data-price="599" data-image="AFT-Torpedo.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -229,7 +247,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -257,7 +275,7 @@
                     <span><span>&#8377;</span>799</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="Ben Martin Men's Cargo || Loose Pant for Men."
-                    data-price="799">
+                    data-price="799" data-image="Ben-Martin-Men's-Cargo.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -266,7 +284,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -294,7 +312,7 @@
                     <span><span>&#8377;</span>699</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="ymio Men cargo || Men Cargo Pants Cotton."
-                    data-price="699">
+                    data-price="699" data-image="Lymio-Men-Cargo.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -303,7 +321,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -331,7 +349,7 @@
                     <span><span>&#8377;</span>599</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="TAGDO Men Flap Pocket Side Cargo Trouser."
-                    data-price="599">
+                    data-price="599" data-image="TAGDO-Men.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -340,7 +358,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -368,7 +386,7 @@
                     <span><span>&#8377;</span>499</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="BRUTON Stylish Sneakers Casual Shoes White."
-                    data-price="499">
+                    data-price="499" data-image="BRUTON.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -377,7 +395,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -405,7 +423,7 @@
                     <span><span>&#8377;</span>699</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="SIAN DOMINATOR Running and Casual wear Shoes."
-                    data-price="699">
+                    data-price="699" data-image="ASIAN.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -414,7 +432,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -442,7 +460,7 @@
                     <span><span>&#8377;</span>799</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="ASIAN Men's TARZAN-04 Casual Sneaker Shoes."
-                    data-price="799">
+                    data-price="799" data-image="ASIAN-TARZAN.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -451,7 +469,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>
@@ -479,7 +497,7 @@
                     <span><span>&#8377;</span>899</span>
                 </div>
                 <button class="CartBtn add-to-cart" data-name="Zixer Mens Italian Sued Leather Sneakers Boots."
-                    data-price="899">
+                    data-price="899" data-image="Zixer.png">
                     <span class="IconContainer">
                         <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 576 512"
                             fill="rgb(17, 17, 17)" class="cart">
@@ -488,7 +506,7 @@
                             </path>
                         </svg>
                     </span>
-                        <p class="text">Add to Cart</p>
+                    <p class="text">Add to Cart</p>
                 </button>
 
             </div>

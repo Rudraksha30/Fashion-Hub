@@ -1,93 +1,142 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const cartContainer = document.querySelector(".container");
+document.addEventListener("DOMContentLoaded", () => {
+  const cartItems = document.getElementById("cart-items");
+  const cartSummary = document.getElementById("cart-summary");
+
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-  const updateLocalStorage = () => {
+  function saveCart() {
     localStorage.setItem("cart", JSON.stringify(cart));
-  };
+  }
 
-  const updateCartDisplay = () => {
-    cartContainer.innerHTML = `
-      <a href="index.html" class="continue"><button>Continue Shopping...</button></a>
-      <h1 class="txt1">Your Cart</h1>
-    `;
+  function renderCart() {
+    cartItems.innerHTML = "";
+    cartSummary.innerHTML = "";
 
     if (cart.length === 0) {
-      const emptyMessage = document.createElement("p");
-      emptyMessage.classList.add("empty");
-      emptyMessage.textContent = "Your cart is empty.";
-      cartContainer.appendChild(emptyMessage);
+      cartItems.innerHTML = `
+                <div class="empty">
+                    <h2>Your Cart is Empty 🛒</h2>
+                    <p>Add some products to continue shopping.</p>
+                </div>
+            `;
+
       return;
     }
 
-    let totalPrice = 0;
+    let grandTotal = 0;
 
     cart.forEach((item, index) => {
-      item.quantity = item.quantity || 1;
-      const itemTotal = item.price * item.quantity;
-      totalPrice += itemTotal;
+      const quantity = item.quantity || 1;
+      const total = quantity * item.price;
 
-      const itemDiv = document.createElement("div");
-      itemDiv.classList.add("cart-item");
-      itemDiv.innerHTML = `
-      <div class="main">
-      <img src="img/${item.image}" alt="${item.name}">
-        <h3>${item.name}</h3>
-        <p>Price: ₹${item.price}</p>
-        <div class="quantity-control">
-          <button class="decrease" data-index="${index}">−</button>
-          <span>${item.quantity}</span>
-          <button class="increase" data-index="${index}">+</button>
-        </div>
-        <p>Total: ₹${itemTotal}</p>
-        <button class="remove" data-index="${index}">Remove</button>
-        <hr>
-      </div>
-      `;
-      cartContainer.appendChild(itemDiv);
+      grandTotal += total;
+
+      const cartCard = document.createElement("div");
+
+      cartCard.className = "cart-item";
+
+      cartCard.innerHTML = `
+
+            <div class="cart-item-flex">
+
+                <img
+                src="./img/${item.image}"
+                alt="${item.name}"
+                class="cart-image">
+
+                <div class="cart-details">
+
+                    <h3>${item.name}</h3>
+
+                    <p><strong>Price :</strong> ₹${item.price}</p>
+
+                    <div class="quantity-control">
+
+                        <button class="decrease" data-index="${index}">−</button>
+
+                        <span>${quantity}</span>
+
+                        <button class="increase" data-index="${index}">+</button>
+
+                    </div>
+
+                    <p><strong>Total :</strong> ₹${total}</p>
+
+                    <button class="remove" data-index="${index}">
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+      cartItems.appendChild(cartCard);
     });
 
-    const totalDiv = document.createElement("div");
-    totalDiv.classList.add("cart-total");
-    totalDiv.innerHTML = `<h2 class="totalp"> ₹${totalPrice}</h2><br>
-      <a href="payment.html" class="payment"><button class="checkout">Checkout</button></a>`;
-    totalDiv.querySelector(".checkout").addEventListener("click", () => {
-      alert("Proceeding to checkout...");
+    cartSummary.innerHTML = `
+
+            <h2>Grand Total : ₹${grandTotal}</h2>
+
+            <button class="checkout">
+                Proceed To Checkout
+            </button>
+
+        `;
+
+    addEvents();
+  }
+
+  function addEvents() {
+    document.querySelectorAll(".increase").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = btn.dataset.index;
+
+        cart[index].quantity++;
+
+        saveCart();
+
+        renderCart();
+      });
     });
 
-    cartContainer.appendChild(totalDiv);
+    document.querySelectorAll(".decrease").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = btn.dataset.index;
 
-    document.querySelectorAll(".increase").forEach((btn) =>
-      btn.addEventListener("click", (e) => {
-        const i = e.target.getAttribute("data-index");
-        cart[i].quantity++;
-        updateLocalStorage();
-        updateCartDisplay();
-      })
-    );
-
-    document.querySelectorAll(".decrease").forEach((btn) =>
-      btn.addEventListener("click", (e) => {
-        const i = e.target.getAttribute("data-index");
-        if (cart[i].quantity > 1) {
-          cart[i].quantity--;
+        if (cart[index].quantity > 1) {
+          cart[index].quantity--;
         } else {
-          cart.splice(i, 1);
+          cart.splice(index, 1);
         }
-        updateLocalStorage();
-        updateCartDisplay();
-      })
-    );
 
-    document.querySelectorAll(".remove").forEach((btn) =>
-      btn.addEventListener("click", (e) => {
-        const i = e.target.getAttribute("data-index");
-        cart.splice(i, 1);
-        updateLocalStorage();
-        updateCartDisplay();
-      })
-    );
-  };
+        saveCart();
 
-  updateCartDisplay();
+        renderCart();
+      });
+    });
+
+    document.querySelectorAll(".remove").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const index = btn.dataset.index;
+
+        cart.splice(index, 1);
+
+        saveCart();
+
+        renderCart();
+      });
+    });
+
+    const checkout = document.querySelector(".checkout");
+
+    if (checkout) {
+      checkout.addEventListener("click", () => {
+        window.location.href = "payment.html";
+      });
+    }
+  }
+
+  renderCart();
 });

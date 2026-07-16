@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -24,7 +24,6 @@
             font-size: 2rem;
             font-weight: bolder;
             margin-bottom: 5px;
-
         }
 
         .total-price {
@@ -210,7 +209,10 @@
             color: #ffffff;
             font-size: 15px;
             font-weight: 700;
-            background: linear-gradient(180deg, #363636 0%, #1b1b1b 50%, #000000 100%);
+            background: linear-gradient(180deg,
+                    #363636 0%,
+                    #1b1b1b 50%,
+                    #000000 100%);
             box-shadow:
                 0px 0px 0px 0px #ffffff,
                 0px 0px 0px 0px #000000;
@@ -303,7 +305,7 @@
             <span class="text">Total Price ₹👆</span>
         </div>
 
-        <br>
+        <br />
 
         <div class="modal">
             <form class="form">
@@ -315,16 +317,16 @@
                     </div>
                     <div class="input_container">
                         <label class="input_label" for="password_field">Card Number</label>
-                        <input placeholder="0000 0000 0000 0000" title="Inpit title" name="input-name" type="number"
-                            class="input_field" id="password_field" />
+                        <input placeholder="0000 0000 0000 0000" title="Inpit title" name="input-name" type="text"
+                            maxlength="16" inputmode="numeric" class="input_field" id="password_field" />
                     </div>
                     <div class="input_container">
                         <label class="input_label" for="password_field">Expiry Date / CVV</label>
                         <div class="split">
                             <input placeholder="01/23" title="Expiry Date" name="input-name" type="text"
-                                class="input_field" id="password_field" />
-                            <input placeholder="CVV" title="CVV" name="cvv" type="number" class="input_field"
-                                id="password_field" />
+                                class="input_field" id="cardholder" id="cardnumber" id="expiry" id="cvv" />
+                            <input placeholder="CVV" title="CVV" name="cvv" type="password" maxlength="3"
+                                inputmode="numeric" class="input_field" id="password_field" />
                         </div>
                     </div>
 
@@ -426,42 +428,49 @@
         </div>
     </div>
 
-
-
     <script>
+        // Load Cart
         const cart = JSON.parse(localStorage.getItem("cart")) || [];
-        const total = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-        document.getElementById("total-price").textContent = total;
 
-        function Payment(event) {
-            event.preventDefault();
-            alert("payment successful! 🎉");
-            alert("Thank you for your purchase! 🎉");
-            alert("Your order will be shipped soon! 🎉");
-            localStorage.removeItem("cart");
-            window.location.href = "thankyou.html";
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            window.location.href = "cart.html";
         }
 
-        function server() {
-            alert("Other Payment methods are temporarily unavailable. Please use the card option.");
-            alert("We apologize for the inconvenience. Please try again later.");
-        }
+        const total = cart.reduce((sum, item) => {
+            return sum + item.price * item.quantity;
+        }, 0);
 
+        document.getElementById("total-price").textContent =
+            "₹" + total.toFixed(2);
+
+        // Loader
         function showLoader() {
             const loader = document.createElement("div");
             loader.id = "loader";
+
             loader.style.position = "fixed";
-            loader.style.top = 0;
-            loader.style.left = 0;
-            loader.style.width = "100vw";
-            loader.style.height = "100vh";
+            loader.style.top = "0";
+            loader.style.left = "0";
+            loader.style.width = "100%";
+            loader.style.height = "100%";
+            loader.style.background = "rgba(0,0,0,0.4)";
             loader.style.display = "flex";
-            loader.style.alignItems = "center";
             loader.style.justifyContent = "center";
-            loader.style.backgroundColor = "rgba(0,0,0,0.4)";
+            loader.style.alignItems = "center";
+            loader.style.zIndex = "9999";
+
             loader.innerHTML = `
-      <div style="width: 60px; height: 60px; border: 6px solid #fff; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+        <div style="
+            width:60px;
+            height:60px;
+            border:6px solid white;
+            border-top:6px solid transparent;
+            border-radius:50%;
+            animation:spin 1s linear infinite;
+        "></div>
     `;
+
             document.body.appendChild(loader);
         }
 
@@ -470,29 +479,78 @@
             if (loader) loader.remove();
         }
 
+        // Checkout
         function Payment(event) {
             event.preventDefault();
+
+            const inputs = document.querySelectorAll(".input_field");
+
+            const name = inputs[0].value.trim();
+            const card = inputs[1].value.trim();
+            const expiry = inputs[2].value.trim();
+            const cvv = inputs[3].value.trim();
+
+            if (!name || !card || !expiry || !cvv) {
+                alert("Please fill all the fields.");
+                return;
+            }
+
+            if (!/^[a-zA-Z ]+$/.test(name)) {
+                alert("Please enter a valid card holder name.");
+                return;
+            }
+
+            if (!/^\d{16}$/.test(card.replace(/\s/g, ""))) {
+                alert("Card number must contain exactly 16 digits.");
+                return;
+            }
+
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+                alert("Expiry must be in MM/YY format.");
+                return;
+            }
+
+            if (!/^\d{3}$/.test(cvv)) {
+                alert("CVV must contain 3 digits.");
+                return;
+            }
+
             showLoader();
 
             setTimeout(() => {
                 hideLoader();
-                alert("Payment successful! Thank you for shopping with us. 🛍️");
+
+                alert("✅ Payment Successful!");
+
                 localStorage.removeItem("cart");
+
                 window.location.href = "thankyou.html";
-            }, 1500);
+            }, 2000);
         }
 
+        // Other payment methods
+        function server() {
+            alert("Other payment methods are currently unavailable.");
+
+            alert("Please use Card Payment.");
+        }
+
+        // Spinner Animation
         const style = document.createElement("style");
+
         style.innerHTML = `
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-  `;
+@keyframes spin{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(360deg);
+}
+}
+`;
+
         document.head.appendChild(style);
     </script>
-
 </body>
 
 </html>

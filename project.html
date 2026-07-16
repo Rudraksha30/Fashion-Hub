@@ -52,6 +52,10 @@
             color: #00ff40;
         }
 
+        .active {
+            color: green;
+        }
+
         .container {
             max-width: 900px;
             margin: 50px auto;
@@ -103,30 +107,39 @@
             color: #040652;
         }
 
-        .p1, .p2, .p3 {
+        .p1,
+        .p2,
+        .p3 {
             transition: transform 0.3s;
         }
 
         .p1:hover {
             transform: scale(1.05);
         }
+
         .p2:hover {
             transform: scale(1.05);
         }
+
         .p3:hover {
             transform: scale(1.05);
         }
 
-        .img1, .img2, .img3 {
+        .img1,
+        .img2,
+        .img3 {
             width: 100%;
             transition: transform 0.3s;
         }
+
         .img1:hover {
             transform: scale(1.05);
         }
+
         .img2:hover {
             transform: scale(1.05);
         }
+
         .img3:hover {
             transform: scale(1.05);
         }
@@ -191,7 +204,8 @@
 <body>
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo" height="95px"></a>
+            <a href="index.html" class="nav-logo"><img src="./img/Rudraksha Logo croped.png" alt="Logo"
+                    height="95px"></a>
             <ul class="nav-menu">
                 <li class="nav-item">
                     <a href="index.html" class="nav-link">Home</a>
@@ -200,7 +214,7 @@
                     <a href="about.html" class="nav-link">About</a>
                 </li>
                 <li class="nav-item">
-                    <a href="project.html" class="nav-link">Projects</a>
+                    <a href="project.html" class="nav-link active">Projects</a>
                 </li>
                 <li class="nav-item">
                     <a href="contact.html" class="nav-link">Contact</a>
